@@ -121,7 +121,6 @@ let rooms = {};
 let usersAll = [];
 const { Webhook, MessageBuilder } = require('discord-webhook-node');
 const hook = new Webhook("https://discord.com/api/webhooks/1452619297992998922/87TFlAtv508_HacVcDIPxsFEM-ZCxCrKcalKd94HO4cCx-OeDmowAWhrdezw1GXeblI3");
-const hook2 = new Webhook("https://discord.com/api/webhooks/1452995498179956809/n-ykfEJj2_ho6HkbQfIUwCPCst8Yx6tS5iWD683VoijZXcSRhrqAMjIVR7YPSn2XF3V3");
 exports.beat = function() {
     io.on('connection', function(socket) {
         new User(socket);
@@ -969,9 +968,6 @@ class User {
         hook.setUsername("BonziWORLD IdealBEHH Edition 2");
         hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
         hook.send(`${this.public.name} has joined the BWIBE 2.`);
-        hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook2.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook2.send(`${this.public.name} has joined the BWIBE 2.`);
         console.log(`${this.public.name} has joined with a following ID: ${this.guid}.`);
         this.private.login = true;
         this.socket.removeAllListeners("login");
@@ -1157,9 +1153,6 @@ class User {
             hook.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
             hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
             hook.send(txt);
-            hook2.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
-            hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
-            hook2.send(txt);
         }
     }
 
@@ -1215,11 +1208,8 @@ class User {
             */
     disconnect() {
         hook.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook2.setUsername("BonziWORLD IdealBEHH Edition 2");
         hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
         hook.send(`${this.public.name} has left the BWIBE 2.`);
-        hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook2.send(`${this.public.name} has left the BWIBE 2.`);
         console.log(`${this.public.name} has left.`);
 		let ip = "N/A";
 		let port = "N/A";
