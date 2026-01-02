@@ -1,0 +1,75 @@
+.bubble-content {
+  padding: 12px;
+  max-height: 175px;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-size: 14px;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
+  position: relative;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -ms-word-break: break-all;
+  word-break: break-word;
+  -ms-hyphens: auto;
+  -moz-hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.bubble {
+  padding: 0px;
+  width: 197px;
+  position: absolute;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+}
+
+.bubble-left {
+  right: -45px;
+  top: 40px;
+}
+.bubble-left::after {
+  background-image: url("../img/bonzi/bubble_tail_l.png");
+  width: 22px;
+  height: 14px;
+  top: 12px;
+  right: -22px;
+}
+
+.bubble-right {
+  top: 40px;
+  left: 155px;
+}
+.bubble-right::after {
+  background-image: url("../img/bonzi/bubble_tail_r.png");
+  width: 22px;
+  height: 14px;
+  top: 12px;
+  left: -22px;
+}
+
+.bubble-bottom {
+  top: 156px;
+}
+.bubble-bottom::after {
+  background-image: url("../img/bonzi/bubble_tail_b.png");
+  width: 28px;
+  height: 22px;
+  top: -22px;
+  left: 26px;
+}
+
+.bubble-top {
+  bottom: 4px;
+}
+.bubble-top::after {
+  background-image: url("../img/bonzi/bubble_tail_t.png");
+  width: 28px;
+  height: 22px;
+  left: 110px;
+}

@@ -105,7 +105,7 @@ gay-rainbow {
     animation: move 2s linear infinite;
 }
 
-code {
+gay-code {
     border: 1px solid #bbb;
     background-color: #ddd;
     border-radius: 4px;
@@ -113,7 +113,7 @@ code {
     padding: 0 0.2em;
 }
 
-gay-rainbow code {
+gay-rainbow gay-code {
     background-image: linear-gradient(#ddd8), linear-gradient(120deg in hsl longer hue, red, red, red);
     background-size: 500px;
     animation: move 2s linear infinite;

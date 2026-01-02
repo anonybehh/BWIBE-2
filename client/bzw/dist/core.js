@@ -18,6 +18,24 @@ function changelog() {
         y: 100
     });
 }
+function startProgramFromStartMenu(program) {
+   $("#start_menu").fadeOut(100);
+  if (program == "settings") {
+     openSettings();
+  } else if (program == "arcade") {
+    openarcademenu();
+  } else if (program == "poll") {
+    if (runlevel < 1) {
+      alert("blessed=true");
+      return;
+    }
+    var pollname = prompt("Enter the name of the poll.");
+    socket.emit("command", {list: ["poll", pollname]});
+  }
+}
+function openStartMenu() {
+  $("#start_menu").fadeIn(100);
+}
     $.contextMenu({
 			selector: "#content" || "#page_login",
 			build: ($trigger, e) => {

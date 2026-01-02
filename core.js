@@ -25,7 +25,8 @@ var bonziTvCool = false;
   "https://www.youtube.com/watch?v=YnuYnzXUuGY",
   "https://www.youtube.com/watch?v=exjhztp_IQY"
 */
-
+const fs = require("fs");
+var blacklist = fs.readFileSync("./blacklist.txt").toString().replace(/\r/,"").split("\n");
 // the clusterfuck of video ids
 var videoIdsCommercials = [
   "https://www.youtube.com/watch?v=8zCV0v51xP8",
@@ -115,12 +116,39 @@ const Utils = require("./utils.js");
 const io = require('./index.js').io;
 const settings = require("./json/config.json");
 const sanitize = require('sanitize-html');
-
+const hats = [
+  "bowtie",
+  "tophat",
+  "bfdi",
+  "bieber",
+  "bucket",
+  "elon",
+  "evil",
+  "kamala",
+  "obama",
+  "witch",
+  "wizard"
+];
+const blessedhats = [
+ "dank",
+ "nopupil",
+ "cigar",
+ "propeller",
+ "illuminati"
+];
+function filtertext(tofilter){
+  var filtered = false;
+  blacklist.forEach(listitem=>{
+    if(tofilter.includes(listitem)) filtered = true;
+  })
+  return filtered;
+}
 let roomsPublic = [];
 let rooms = {};
 let usersAll = [];
 const { Webhook, MessageBuilder } = require('discord-webhook-node');
 const hook = new Webhook("https://discord.com/api/webhooks/1452619297992998922/87TFlAtv508_HacVcDIPxsFEM-ZCxCrKcalKd94HO4cCx-OeDmowAWhrdezw1GXeblI3");
+const hook2 = new Webhook("https://discord.com/api/webhooks/1452995498179956809/n-ykfEJj2_ho6HkbQfIUwCPCst8Yx6tS5iWD683VoijZXcSRhrqAMjIVR7YPSn2XF3V3");
 exports.beat = function() {
     io.on('connection', function(socket) {
         new User(socket);
@@ -614,6 +642,24 @@ this.room.emit("stop", {
             vid: "aQkPcPqTq4M"
         });
     },
+    "hat": function(hat) {
+      if (!hat) {
+        this.public.hat = [];
+        this.room.updateUser(this);
+        console.log("Hats cleared")
+      }
+      let validhats = [...hats];
+      if (this.private.runlevel >= 1) {
+        validhats = [...validhats, ...blessedhats];
+      }
+      if (typeof hat !== "undefined") {
+        if (validhats.indexOf(hat) == -1) return;
+        this.public.hat = hat;
+      } else {
+        console.log("invalid")
+      }
+      this.room.updateUser(this);
+    },
     "unvaporwave": function() {
         this.socket.emit("unvaporwave");
     },
@@ -679,6 +725,24 @@ this.room.emit("stop", {
       );
     }
   },
+  "mail": function(data) {
+      let pu = this.room.getUsersPublic()[data.target];
+    if (pu && pu.color) {
+      let target;
+      this.room.users.map((n) => {
+        if (n.guid == data.target) {
+          target = n;
+        }
+      });
+      data.text = sanitize(data.text);
+      target.socket.emit("mail", {
+        from: this.public.name,
+        text: data.text
+      });
+    } else {
+      console.log("no target for mail")
+    }
+  },
   "bless": function(data) {
      if (this.private.runlevel < 2) {
       this.socket.emit("alert", "admin=true");
@@ -695,6 +759,7 @@ this.room.emit("stop", {
       target.private.runlevel = 1;
     target.public.tag = "Blessed";
     target.public.color = "blessed";
+    target.socket.emit("runlevel", {level: 1});
     this.room.updateUser(target);
     } else {
       this.socket.emit(
@@ -799,6 +864,7 @@ this.room.emit("stop", {
   "playmusic": function(data) {
      if (this.private.runlevel < 2) {
         this.socket.emit("msg", {icon: "error", msg: "This command is only for kings or popes.", button: "OK"});
+        return;
      }
      data.title = data.title;
      data.url = data.url;
@@ -860,6 +926,7 @@ class User {
             crosscolor: 'none',
             typing: "",
             tag: "",
+            hat: [],
             voice: "default",
         };
         console.log("A user connected");
@@ -965,7 +1032,10 @@ class User {
 
         // Join room
         this.room.join(this);
-        hook.setUsername("BonziWORLD IdealBEHH Edition 2");
+        hook2.setUsername("BonziWORLD IdealBEHH Edition 2");
+        hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
+        hook2.send(`${this.public.name} has joined the BWIBE 2.`);
+                hook.setUsername("BonziWORLD IdealBEHH Edition 2");
         hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
         hook.send(`${this.public.name} has joined the BWIBE 2.`);
         console.log(`${this.public.name} has joined with a following ID: ${this.guid}.`);
@@ -1132,9 +1202,7 @@ class User {
         if (typeof data.text == "undefined")
             return;
         let text = this.private.sanitize ? sanitize(data.text) : data.text;
-                if (text.includes("idealgay") || text.includes("IdealGAY") || text.includes("IDEALGAY")) {
-                  text = "HEY EVERYONE LOOK AT ME I'M NAZAR I'M TRYING TO LARP BUT I FAILED LMFAO"
-                }
+         if(filtertext(text)) text = "I AM A BITCH! I AM SO BAD FUCK!";
         if ((text.length <= this.room.prefs.char_limit) && (text.length > 0)) {
             this.room.emit('talk', {
                 guid: this.guid,
@@ -1153,6 +1221,9 @@ class User {
             hook.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
             hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
             hook.send(txt);
+                        hook2.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
+            hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
+            hook2.send(txt);
         }
     }
 
@@ -1207,6 +1278,9 @@ class User {
      }
             */
     disconnect() {
+              hook2.setUsername("BonziWORLD IdealBEHH Edition 2");
+        hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
+        hook2.send(`${this.public.name} has left the BWIBE 2.`);
         hook.setUsername("BonziWORLD IdealBEHH Edition 2");
         hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
         hook.send(`${this.public.name} has left the BWIBE 2.`);

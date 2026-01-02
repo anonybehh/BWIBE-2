@@ -26,14 +26,18 @@
     <script src="./js/lib/seedrandom.min.js"></script>
     <script src="./js/lib/socket.io-1.4.5.js"></script>
     <script src="./js/lib/speakjs/speakClient.js"></script>
+    <script src="./js/lib/espeak/espeak.js"></script>
     <script src="./js/lib/jquery.contextMenu.min.js"></script>
+        <script src=
+"https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.5/dist/html2canvas.min.js">
+    </script>
     <script src="./dist/music_system.js"></script>
     <script src="https://www.youtube.com/player_api"></script>
     <script src="./cordova.js"></script>
     <script src="./js/platform.js"></script>
     <script src="./dist/core.js"></script>
     <link rel="stylesheet" type="text/css" href="./css/platform.css">
-    <script src="./js/script.min.js"></script>
+    <script defer src="./js/script.min.js"></script>
     <script src="./js/virus.min.js"></script>
     <style id="theme"></style>
 </head>
@@ -42,13 +46,21 @@
     <div id="content">
         <div id="bonzi_tv"></div>
         <div id="room_info"> 
-            <div id="arcade" onclick="openarcademenu()">
-                <img src="./img/icons/page/arcade.ico" width="32" draggable="false"><br>
-                <span id="babel" class="no_selection">Arcade</span>
+             <div id="virus" onclick="openVirus('bonzilocker')">
+                <img src="./img/icons/page/media.webp" width="32" draggable="false"><br>
+                <span id="babel" class="no_selection">FREE GODWORD 1000078 BRAPTILION% REAL</span>
+            </div>
+            <div id="start_button" onclick="openStartMenu()">
+                <img src="./img/icons/page/orb.png" width="32" draggable="false"><br>
+                <span id="babel" class="no_selection">Open the start menu</span>
             </div>
             <div id="play_music" onclick="playmusic()">
                 <img src="./img/icons/page/media.webp" width="32" draggable="false"><br>
                 <span id="babel" class="no_selection">Play Music</span>
+            </div>
+            <div id="arcade" onclick="openarcademenu()">
+                <img src="./img/icons/page/arcade.ico" width="32" draggable="false"><br>
+                <span id="babel" class="no_selection">Arcade</span>
             </div>
             <big id="music" style="display: none"><gay-rainbow>Now playing: <span id="music_title"></span></h1><gay-rainbow></big><br>
             Room ID - <span class="room_id">???</span><br> <span id="room_public">This room is
@@ -62,7 +74,7 @@
                     BonziLOG™
                     <div id="chat_log_close" class="window_close"></div>
                 </div>
-                <div class="window_body">
+                <div class="window_body" style="overflow: hidden scroll">
                     <div id="chat_log_content"></div>
                 </div>
                 <div id="chat_log_resize"></div>
@@ -91,7 +103,7 @@
                     target="_blank">SLANGS (unfinished)</a> <a href="enemies"
                     target="_blank">ENEMIES</a><hr>Make sure to check out the <a id="readme" href="readme"
                     target="_blank">README</a> and <a id="rules" href="rules"
-                    target="_blank">RULES</a> before use. i <gay-rainbow>REALLY</gay-rainbow> need to stop crashing out if someone calls me "idealgay". This probably has less features.
+                    target="_blank">RULES</a> before use. We need a teamwork to report Nazar's YT Channel! Brapzar will rage, GEEEEEG!
                 </div>
             <div id="login_card" style="display:none"> <input id="login_name" type="text" placeholder="Nickname"> <input
                     id="login_room" type="text" placeholder="Room ID (Optional)">
@@ -101,6 +113,34 @@
             <div id="login_load">welcome</div>
             <div id="login_version">Version <span id="version"></span></div>
         </div>
+        <div id="start_menu" style="display: none;">
+			<div id="start_menu_pfp"></div>
+			<div id="start_menu_name">USER</div>
+			<div id="start_menu_body">
+				<div id="settings_button" class="start_menu_item" onclick="startProgramFromStartMenu('settings')">
+					<img class="start_menu_item_icon" src="/img/desktop/cp.webp">
+					<div class="start_menu_item_details">
+						<div class="start_menu_item_name">Settings</div>
+						<div class="start_menu_item_description">Configure your settings.</div>
+					</div>
+				</div>
+				<div id="image_button" class="start_menu_item" onclick="startProgramFromStartMenu('arcade')">
+					<img class="start_menu_item_icon" src="/img/icons/page/arcade.ico">
+					<div class="start_menu_item_details">
+						<div class="start_menu_item_name">Arcade</div>
+						<div class="start_menu_item_description">Open arcade to play games.</div>
+					</div>
+				</div>
+				<div id="poll_button" class="start_menu_item" onclick="startProgramFromStartMenu('poll')">
+					<img class="start_menu_item_icon" src="/img/desktop/pl.png">
+					<div class="start_menu_item_details">
+						<div class="start_menu_item_name">Poll (BLESSED USERS ONLY)</div>
+						<div class="start_menu_item_description">Make a poll.</div>
+					</div>
+				</div>
+			</div>
+			<div id="start_menu_vault"></div>
+		</div>
         <div id="page_error" class="page" style="display:none">
             <div id="error_cont" class="message_cont"> <img src="./img/error/logo.png"><br> <br>
                 <h1>BonziWORLD.exe has encountered an error and needs to close.</h1><br> Nah, but seriously there was an
@@ -138,7 +178,7 @@
 </body>
 <script>
 // Version display
-var version = "1.0 (Build 0251, Codename: BonziWORLD Cyan Edition)";
+var version = "1.1";
 $("#version").text(version);
 </script>
 </html>
