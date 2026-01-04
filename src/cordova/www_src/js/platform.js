@@ -7,6 +7,7 @@ var setStatusBar;
 $(function() {
 	setStatusBar = setInterval(function() {
 		try {
+			// what is this joe?
 			StatusBar.backgroundColorByHexString("#280071");
 			clearInterval(setStatusBar);
 		} catch (e) {}
@@ -17,11 +18,11 @@ $(function() {
 
 	$.ajax({
 		url: "http://bonziworld.com",	// BonziWORLD, huh? Let's check it out.
-		timeout: 7777, 					// GRAND GET!
+		timeout: 7777, 					// GRAND DAD!
 		type: "GET",					// AJAX?!?!
-		cache: false					// GRAND GET
-	}).fail(function() { 				// GRAND GET?!?!
-		$("#page_error").show();		// WHAT THE SHIT "GRAND GET"
+		cache: false					// GRAND DAD
+	}).fail(function() { 				// GRAND DAD?!?!
+		$("#page_error").show();		// WHAT THE SHIT "GRAND DAD"
 	});									// OHHHH
 
 	$(".app_showcase").append(

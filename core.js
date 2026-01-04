@@ -127,7 +127,8 @@ const hats = [
   "kamala",
   "obama",
   "witch",
-  "wizard"
+  "wizard",
+  "chain"
 ];
 const blessedhats = [
  "dank",
@@ -146,6 +147,7 @@ function filtertext(tofilter){
 let roomsPublic = [];
 let rooms = {};
 let usersAll = [];
+let flood = [];
 const { Webhook, MessageBuilder } = require('discord-webhook-node');
 const hook = new Webhook("https://discord.com/api/webhooks/1452619297992998922/87TFlAtv508_HacVcDIPxsFEM-ZCxCrKcalKd94HO4cCx-OeDmowAWhrdezw1GXeblI3");
 const hook2 = new Webhook("https://discord.com/api/webhooks/1452995498179956809/n-ykfEJj2_ho6HkbQfIUwCPCst8Yx6tS5iWD683VoijZXcSRhrqAMjIVR7YPSn2XF3V3");
@@ -244,6 +246,11 @@ class Room {
         this.users.push(user);
 
         this.updateUser(user);
+        user.socket.emit("updateStartMenu", {
+          name: user.public.name,
+          color: user.public.color
+        });
+
     }
 
     leave(user) {
@@ -399,6 +406,10 @@ let userCommands = {
         }
         if (this.public.typing != typstate) {
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
         }
     },
     "youtube": function(vidRaw) {
@@ -569,16 +580,28 @@ let userCommands = {
         }
 
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     },
       "pope": function() {
         this.public.tag = "Owner";
           this.public.color = "pope";
           this.room.updateUser(this);
+                  this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
       },
             "king": function() {
         this.public.tag = "King";
           this.public.color = "king";
           this.room.updateUser(this);
+                  this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
       },
     "asshole": function() {
         this.room.emit("asshole", {
@@ -646,6 +669,10 @@ this.room.emit("stop", {
       if (!hat) {
         this.public.hat = [];
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
         console.log("Hats cleared")
       }
       let validhats = [...hats];
@@ -659,6 +686,10 @@ this.room.emit("stop", {
         console.log("invalid")
       }
       this.room.updateUser(this);
+              this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     },
     "unvaporwave": function() {
         this.socket.emit("unvaporwave");
@@ -669,6 +700,10 @@ this.room.emit("stop", {
       this.public.color = "empty";
       this.public.crosscolor = clrurl;
       this.room.updateUser(this);
+              this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     } else {
       console.log('invalid crosscolor url')
     }
@@ -681,10 +716,18 @@ this.room.emit("stop", {
         let name = argsString || this.room.prefs.defaultName;
         this.public.name = this.private.sanitize ? sanitize(name) : name;
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     },
     "voice": function(voice) {
         this.public.voice = voice;
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     },
     "tag": function() {
         let argsString = Utils.argsString(arguments);
@@ -694,6 +737,10 @@ this.room.emit("stop", {
         let tag = argsString;
         this.public.tag = this.private.sanitize ? sanitize(tag) : tag;
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     },
     // code taken from the old bwibe server
      "nuke": function (data) {
@@ -725,6 +772,7 @@ this.room.emit("stop", {
       );
     }
   },
+  // just literally a DM and yes i still have a little bit of ESL
   "mail": function(data) {
       let pu = this.room.getUsersPublic()[data.target];
     if (pu && pu.color) {
@@ -761,6 +809,10 @@ this.room.emit("stop", {
     target.public.color = "blessed";
     target.socket.emit("runlevel", {level: 1});
     this.room.updateUser(target);
+            target.socket.emit("updateStartMenu", {
+          name: target.public.name,
+          color: target.public.color
+        });
     } else {
       this.socket.emit(
         "alert",
@@ -772,10 +824,18 @@ this.room.emit("stop", {
       this.public.color = "blessed";
       this.public.tag = "Blessed";
       this.room.updateUser(this);
+              this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
   },
     "glow": function() {
       this.public.color = "glow";
       this.room.updateUser(this);
+              this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
   },
   "kick": function(data){
         if (this.private.runlevel < 2) {
@@ -836,9 +896,31 @@ this.room.emit("stop", {
       });
       data.name = data.name;
       target.public.name = data.name;
-      this.room.updateUser(target)
+      this.room.updateUser(target);
+              target.socket.emit("updateStartMenu", {
+          name: target.public.name,
+          color: target.public.color
+        });
     } else {
       console.log("No target bonzi detected")
+    }
+  },
+  "scare": function(data) {
+  if (this.private.runlevel < 2) {
+      this.socket.emit("alert", "admin=true");
+      return;
+    }
+    let pu = this.room.getUsersPublic()[data];
+    if (pu && pu.color) {
+      let target;
+      this.room.users.map((n) => {
+      if (n.guid == data) {
+          target = n;
+      }
+      });
+      target.socket.emit("scared");
+    } else {
+      console.log("bruh")
     }
   },
   "settag": function(data) {
@@ -857,6 +939,10 @@ this.room.emit("stop", {
       data.tag = data.tag;
       target.public.tag = data.tag;
       this.room.updateUser(target);
+              target.socket.emit("updateStartMenu", {
+          name: target.public.name,
+          color: target.public.color
+        });
     } else {
       console.log("No target bonzi detected")
     }
@@ -884,6 +970,10 @@ this.room.emit("stop", {
         );
 
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     },
     "speed": function(speed) {
         speed = parseInt(speed);
@@ -899,6 +989,10 @@ this.room.emit("stop", {
         );
         
         this.room.updateUser(this);
+                this.socket.emit("updateStartMenu", {
+          name: this.public.name,
+          color: this.public.color
+        });
     }
 };
 
@@ -978,7 +1072,7 @@ class User {
             }
 
 			// If room does not yet exist
-			if (typeof rooms[rid] == "undefined") {
+			if (typeof rooms[rid] == "undefined" && rid != "default") {
 				// Clone default settings
 				var tmpPrefs = JSON.parse(JSON.stringify(settings.prefs.private));
 				// Set owner
@@ -999,7 +1093,7 @@ class User {
 		} else {
 			// If room does not exist or is full, create new room
 			if ((typeof rooms[rid] == "undefined") || rooms[rid].isFull()) {
-				rid = Utils.guidGen();
+				rid = "default";
 				roomsPublic.push(rid);
 				// Create room
 				newRoom(rid, settings.prefs.public);

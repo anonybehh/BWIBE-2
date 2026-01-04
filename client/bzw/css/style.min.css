@@ -369,7 +369,6 @@ input[type=text] {
     display: flex;
     flex-direction: column;
     max-width: 100%;
-    animation: fadeIn 0.2s ease-out;
 }
 @keyframes fadeIn {
     0% {
