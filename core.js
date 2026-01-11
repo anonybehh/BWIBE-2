@@ -60,55 +60,92 @@ var videoIdsCommercials = [
   "https://www.youtube.com/watch?v=2QhrGKUZm-s",
 ];
 var videoIds4PM2430PM = [
-  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
-  "https://www.youtube.com/watch?v=IiU9Gid3JW0",
-  "https://www.youtube.com/watch?v=e2qY8JtjJag",
-  "https://www.youtube.com/watch?v=W9DST-6jIBU",
-  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
-    "https://www.youtube.com/watch?v=kCWbBfUh9oU",
+  "https://www.youtube.com/watch?v=3-8AlKJwQ-4",
+  "https://www.youtube.com/watch?v=t0GEToV6aB4",
+  "https://www.youtube.com/watch?v=MmJ8NVLji84",
+  "https://www.youtube.com/watch?v=_ClDFu1WmtM",
+  "https://www.youtube.com/watch?v=St1DjbYbA88",
+  "https://www.youtube.com/watch?v=YmXKQnyn8DI",
+  "https://www.youtube.com/watch?v=Rq0PQyNqesM",
   "https://www.youtube.com/watch?v=A95ESwEBl4Q",
   "https://www.youtube.com/watch?v=vXZw29lK1Uk",
-    "https://www.youtube.com/watch?v=NROezG3Xqhk",
   "https://www.youtube.com/watch?v=n3nAZIPiYko",
+  "https://www.youtube.com/watch?v=kTeHY_zuh3Y",
+  "https://www.youtube.com/watch?v=aswzV7SSinI",
+  "https://www.youtube.com/watch?v=MwKbQ1nk2ZI",
+  "https://www.youtube.com/watch?v=W9DST-6jIBU",
+  "https://www.youtube.com/watch?v=TDpxx5UqrVU",
+  "https://www.youtube.com/watch?v=d-vB8qdNSYc",
+  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
+  "https://www.youtube.com/watch?v=e2qY8JtjJag",
+  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
+  "https://www.youtube.com/watch?v=SNK74ecgFKg"
 ];
 var videoIds5PM = [
-  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
-  "https://www.youtube.com/watch?v=IiU9Gid3JW0",
-  "https://www.youtube.com/watch?v=e2qY8JtjJag",
-  "https://www.youtube.com/watch?v=W9DST-6jIBU",
-  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
+  "https://www.youtube.com/watch?v=3-8AlKJwQ-4",
+  "https://www.youtube.com/watch?v=t0GEToV6aB4",
+  "https://www.youtube.com/watch?v=MmJ8NVLji84",
+  "https://www.youtube.com/watch?v=_ClDFu1WmtM",
+  "https://www.youtube.com/watch?v=St1DjbYbA88",
+  "https://www.youtube.com/watch?v=YmXKQnyn8DI",
+  "https://www.youtube.com/watch?v=Rq0PQyNqesM",
   "https://www.youtube.com/watch?v=A95ESwEBl4Q",
-  "https://www.youtube.com/watch?v=NROezG3Xqhk",
-  "https://www.youtube.com/watch?v=doOuSll-Yg0",
   "https://www.youtube.com/watch?v=vXZw29lK1Uk",
-    "https://www.youtube.com/watch?v=kCWbBfUh9oU",
   "https://www.youtube.com/watch?v=n3nAZIPiYko",
+  "https://www.youtube.com/watch?v=kTeHY_zuh3Y",
+  "https://www.youtube.com/watch?v=aswzV7SSinI",
+  "https://www.youtube.com/watch?v=MwKbQ1nk2ZI",
+  "https://www.youtube.com/watch?v=W9DST-6jIBU",
+  "https://www.youtube.com/watch?v=TDpxx5UqrVU",
+  "https://www.youtube.com/watch?v=d-vB8qdNSYc",
+  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
+  "https://www.youtube.com/watch?v=e2qY8JtjJag",
+  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
+  "https://www.youtube.com/watch?v=SNK74ecgFKg"
 ];
 var videoIds6PM = [
-  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
-  "https://www.youtube.com/watch?v=IiU9Gid3JW0",
-  "https://www.youtube.com/watch?v=e2qY8JtjJag",
-  "https://www.youtube.com/watch?v=W9DST-6jIBU",
-    "https://www.youtube.com/watch?v=doOuSll-Yg0",
-  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
+  "https://www.youtube.com/watch?v=3-8AlKJwQ-4",
+  "https://www.youtube.com/watch?v=t0GEToV6aB4",
+  "https://www.youtube.com/watch?v=MmJ8NVLji84",
+  "https://www.youtube.com/watch?v=_ClDFu1WmtM",
+  "https://www.youtube.com/watch?v=St1DjbYbA88",
+  "https://www.youtube.com/watch?v=YmXKQnyn8DI",
+  "https://www.youtube.com/watch?v=Rq0PQyNqesM",
   "https://www.youtube.com/watch?v=A95ESwEBl4Q",
   "https://www.youtube.com/watch?v=vXZw29lK1Uk",
-    "https://www.youtube.com/watch?v=NROezG3Xqhk",
-    "https://www.youtube.com/watch?v=kCWbBfUh9oU",
   "https://www.youtube.com/watch?v=n3nAZIPiYko",
+  "https://www.youtube.com/watch?v=kTeHY_zuh3Y",
+  "https://www.youtube.com/watch?v=aswzV7SSinI",
+  "https://www.youtube.com/watch?v=MwKbQ1nk2ZI",
+  "https://www.youtube.com/watch?v=W9DST-6jIBU",
+  "https://www.youtube.com/watch?v=TDpxx5UqrVU",
+  "https://www.youtube.com/watch?v=d-vB8qdNSYc",
+  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
+  "https://www.youtube.com/watch?v=e2qY8JtjJag",
+  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
+  "https://www.youtube.com/watch?v=SNK74ecgFKg"
 ];
 var videoIds25MinutesofMSAgent = [
-  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
-  "https://www.youtube.com/watch?v=IiU9Gid3JW0",
-  "https://www.youtube.com/watch?v=e2qY8JtjJag",
-  "https://www.youtube.com/watch?v=W9DST-6jIBU",
-    "https://www.youtube.com/watch?v=doOuSll-Yg0",
-    "https://www.youtube.com/watch?v=NROezG3Xqhk",
-  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
-  "https://www.youtube.com/watch?v=kCWbBfUh9oU",
+  "https://www.youtube.com/watch?v=3-8AlKJwQ-4",
+  "https://www.youtube.com/watch?v=t0GEToV6aB4",
+  "https://www.youtube.com/watch?v=MmJ8NVLji84",
+  "https://www.youtube.com/watch?v=_ClDFu1WmtM",
+  "https://www.youtube.com/watch?v=St1DjbYbA88",
+  "https://www.youtube.com/watch?v=YmXKQnyn8DI",
+  "https://www.youtube.com/watch?v=Rq0PQyNqesM",
   "https://www.youtube.com/watch?v=A95ESwEBl4Q",
   "https://www.youtube.com/watch?v=vXZw29lK1Uk",
   "https://www.youtube.com/watch?v=n3nAZIPiYko",
+  "https://www.youtube.com/watch?v=kTeHY_zuh3Y",
+  "https://www.youtube.com/watch?v=aswzV7SSinI",
+  "https://www.youtube.com/watch?v=MwKbQ1nk2ZI",
+  "https://www.youtube.com/watch?v=W9DST-6jIBU",
+  "https://www.youtube.com/watch?v=TDpxx5UqrVU",
+  "https://www.youtube.com/watch?v=d-vB8qdNSYc",
+  "https://www.youtube.com/watch?v=Gh0bczrw4NU",
+  "https://www.youtube.com/watch?v=e2qY8JtjJag",
+  "https://www.youtube.com/watch?v=9Lu99J5UsXs",
+  "https://www.youtube.com/watch?v=SNK74ecgFKg"
 ];
 const log = require("./log.js").log;
 const Ban = require("./ban.js");
@@ -388,11 +425,33 @@ let userCommands = {
         "I WANT BLESS!",
         "NEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASEGIVEMEGIVEME"
        ];
-       var num = Math.floor(Math.random() * wtf.length);
        this.room.emit("talk", {
-        text: wtf[num],
+        text: wtf[Math.floor(Math.random() * wtf.length)],
         guid: this.guid
        })
+    },
+    "embarrass": function(data) {
+ if (this.private.runlevel < 2) {
+      this.socket.emit("alert", "admin=true");
+      return;
+    }
+    let pu = this.room.getUsersPublic()[data];
+    if (pu && pu.color) {
+      let target;
+      this.room.users.map((n) => {
+        if (n.guid == data) {
+          target = n;
+        }
+      });
+      this.room.emit("embarrass", {
+        guid: target.guid
+      });
+    } else {
+      this.socket.emit(
+        "alert",
+        "The user you are trying to nuke left. Get dunked on nerd"
+      );
+    }
     },
     // typing status
     "typing": function(state){
@@ -454,7 +513,24 @@ let userCommands = {
             swag: swag == "swag"
         });
     },
+    "swag": function() {
+        this.room.emit("swag", {
+            guid: this.guid
+        });
+    },
+    "sad": function() {
+        this.room.emit("sad", {
+            guid: this.guid
+        });
+    },
     "fixbonzitv": function () {
+      if (this.private.runlevel < 2) {
+          this.socket.emit("mail", {
+            from: "Server",
+            text: "This command is for kings only."
+          });
+          return;
+        }
     this.room.emit("BonziTVTheme");
     const date = new Date();
     const hours = date.getHours();
@@ -586,13 +662,13 @@ let userCommands = {
         });
     },
       "pope": function() {
-        this.public.tag = "Owner";
+          this.public.tag = "Owner";
           this.public.color = "pope";
           this.room.updateUser(this);
-                  this.socket.emit("updateStartMenu", {
-          name: this.public.name,
-          color: this.public.color
-        });
+          this.socket.emit("updateStartMenu", {
+            name: this.public.name,
+            color: this.public.color
+          });
       },
             "king": function() {
         this.public.tag = "King";
@@ -610,15 +686,17 @@ let userCommands = {
         });
     },
     "announce": function (...text) {
+      var announcecontent = this.public.sanitize ? sanitize(text.join(" ")): text.join(" ");
         this.room.emit("announce", {
-          content: text.join(" "),
+          content: announcecontent,
           from: this.public.name
         });
     },
     "poll": function(...text) {
+      var pollcontent = this.public.sanitize ? sanitize(text.join(" ")): text.join(" ");
       this.room.pollvotes = {};
        this.room.emit("poll", {
-        text: text.join(" ")
+        text: pollcontent
        });
        this.room.updatePoll(0, 0, 0)
     },
@@ -650,6 +728,22 @@ this.room.emit("stop", {
       yes = (yes * 100) / votes;
       no = (no * 100) / votes;
       this.room.updatePoll(yes, no, votes);
+    },
+    "setbonzitvvid": function (video) {
+        // Finally, setbonzitvvid
+        if (this.private.runlevel < 2) {
+          this.socket.emit("mail", {
+            from: "Server",
+            text: "This command is for kings only."
+          });
+          return;
+        }
+        var videobonzitvvid = this.public.sanitize ? sanitize(video): video;
+        this.room.vid = videobonzitvvid;
+        this.room.emit("replaceTVWithURL", {
+          id: videobonzitvvid,
+          identId: videobonzitvvid,
+        });
     },
     "owo": function() {
         this.room.emit("owo", {
@@ -772,6 +866,29 @@ this.room.emit("stop", {
       );
     }
   },
+  "nofuckoff": function(data) {
+          let pu = this.room.getUsersPublic()[data];
+          if (pu && pu.color) {
+      let target;
+      this.room.users.map((n) => {
+        if (n.guid == data) {
+          target = n;
+        }
+      });
+      this.room.emit("no_fuck_off", {
+        guid: target.guid
+      });
+      setTimeout(function(){
+         target.disconnect();
+         target.socket.disconnect();
+         target.socket.emit("kick", {
+           reason: "No fuck off"
+         })
+      }, 5000);
+    } else {
+      console.log("no target off")
+    }
+  },
   // just literally a DM and yes i still have a little bit of ESL
   "mail": function(data) {
       let pu = this.room.getUsersPublic()[data.target];
@@ -842,19 +959,19 @@ this.room.emit("stop", {
       this.socket.emit("alert", "admin=true");
       return;
     }
-     let pu = this.room.getUsersPublic()[data];
+     let pu = this.room.getUsersPublic()[data.target];
     if (pu && pu.color) {
       let target;
       this.room.users.map((n) => {
-        if (n.guid == data) {
+        if (n.guid == data.target) {
           target = n;
         }
       });
+      data.reason = data.reason;
       target.socket.emit("kick", {
-        reason: "You just got kicked. LMFAO! GEG!"
+        reason: data.reason
       });
       target.disconnect();
-      target.socket.disconnect();
       } else {
                 this.socket.emit("alert", "The user you are trying to kick left. Get dunked on nerd");
       }

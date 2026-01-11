@@ -343,7 +343,10 @@ input[type=text] {
   top: 12px;
   left: -22px;
 }
-
+/* icons babyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy */
+.bonzi_icons {
+  filter: drop-shadow(5px -1px 5px #000000a8);
+}
 .bubble-bottom {
   top: 156px;
 }
@@ -369,6 +372,19 @@ input[type=text] {
     display: flex;
     flex-direction: column;
     max-width: 100%;
+    filter: drop-shadow(20px -5px 4px rgba(0,0,0,0.2));
+}
+.embarrass {
+      position: absolute !important;
+    top: 0px !important;
+    left: 0 !important;
+    width: 200px !important;
+    height: 160px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
 }
 @keyframes fadeIn {
     0% {
@@ -880,6 +896,7 @@ body.vaporwave #chat_send:active {
   right: 0;
   user-select: text;
   -webkit-user-select: text;
+  filter: drop-shadow(20px -5px 4px rgba(0,0,0,0.2));
 }
 
 .tray_btn {
@@ -938,11 +955,13 @@ body.vaporwave #chat_send:active {
   -webkit-transform: translateX(-50%);
   text-align: center;
   left: 50%;
+  filter: drop-shadow(20px -5px 4px rgba(0,0,0,0.2));
 }
 
 #login_name, #login_room {
   width: 160px;
   box-sizing: border-box;
+  filter: drop-shadow(20px -5px 4px rgba(0,0,0,0.2));
 }
 
 #login_name {
