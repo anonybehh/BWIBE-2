@@ -86,7 +86,7 @@ app.get('/voiceforge', function(req, res) {
 server.listen(port, function () {
 	console.log(
 		" Welcome to BWIBE 2\n",
-		"Where you can chat, watch BonziTV, and more!\n",
+		"Where you can chat, watch BonziTV (Now as a toggle), and more!\n",
 		"------------------<{ Ports }>------------------\n",
 		"Server listening at port " + port+"\n",
 		"------------------<{ Logs }>------------------"

@@ -1,5 +1,5 @@
 App_Bonzi.obj_bonzi = function() {
-    this.name = "Bungo";
+    this.name = "BonziBUDDY";
     this.framerate = 15.0 / 60.0;
 
     this.event_make = function(list) {
@@ -119,9 +119,10 @@ App_Bonzi.obj_bonzi = function() {
             }
         }).bind(_this), 300 * 1000);
         // i never liked this.
-        /*setInterval((function() {
+        // IdealBEHH's note: meh imma try to do it anyways
+        setInterval((function() {
         	_this.talk_to_user();
-        }).bind(_this), 120 * 1000);*/
+        }).bind(_this), 120 * 1000);
         var _this = this;
 
         generate_event(
