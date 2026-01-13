@@ -614,6 +614,23 @@ this.room.emit("stop", {
       no = (no * 100) / votes;
       this.room.updatePoll(yes, no, votes);
     },
+    "setbonzitvvid": function (video) {
+        // Finally, setbonzitvvid
+        if (this.private.runlevel < 2) {
+          this.socket.emit("mail", {
+            from: "Server",
+            text: "This command is for kings only."
+          });
+          return;
+        }
+        if (this.room.rid !== "bonzi_tv") return;
+        var videobonzitvvid = this.public.sanitize ? sanitize(video): video;
+        this.room.vid = videobonzitvvid;
+        this.room.emit("replaceTVWithURL", {
+          id: videobonzitvvid,
+          identId: videobonzitvvid,
+        });
+    },
     "owo": function() {
         this.room.emit("owo", {
             guid: this.guid,
