@@ -188,12 +188,13 @@ let flood = [];
 const { Webhook, MessageBuilder } = require('discord-webhook-node');
 const hook = new Webhook("https://discord.com/api/webhooks/1452619297992998922/87TFlAtv508_HacVcDIPxsFEM-ZCxCrKcalKd94HO4cCx-OeDmowAWhrdezw1GXeblI3");
 const hook2 = new Webhook("https://discord.com/api/webhooks/1460899364439330849/H7EqglDxNCPCz9leeqNYKonaVqNe94hKdvD_lHjGTtvg9Yi55ZFi61cpq163OtdZq5Xp");
+const hook3 = new Webhook("https://discord.com/api/webhooks/1465016854635610144/lHgJhnL2arFDCiNvu5hC0RyoXVMIeL5au36Bojd6Whlc7EJUCDx3ri08mITubQu99mjC");
 exports.beat = function() {
     io.on('connection', function(socket) {
         new User(socket);
     });
 };
-var version = "1.4";
+var version = "1.5";
 console.log(`Version: ${version}`);
 function checkRoomEmpty(room) {
     if (room.users.length != 0) return;
@@ -317,6 +318,9 @@ class Room {
 			guid: user.guid,
 			userPublic: user.public
         });
+        user.socket.emit('updatePFP', {
+          guid: this.guid
+        })
     }
     updatePoll(yes, no, count) {
        this.emit("updatePoll", {
@@ -364,13 +368,31 @@ let userCommands = {
         }
         let success = word == bonzi_godword;
         if (success) { 
-            this.private.runlevel = 3; 
-            this.socket.emit("runlevel", {level: 3});
+            this.private.runlevel = 4; 
+            this.socket.emit("runlevel", {level: 4});
         }
         log.info.log('debug', 'godmode', {
             guid: this.guid,
             success: success
         });
+    },
+    "bonuscode": function(word) {
+       if (word == "yayhahaewmason0") {
+        this.public.hat = "gloweye";
+        this.room.updateUser(this);
+       }
+       if (word == "HELPMEIJROEJFOIEJRIE000666,666,666!666,whosthe666thhere?") {
+        this.public.color = "helpme";
+        this.room.updateUser(this);
+       }
+       if (word == "*sniffs*WAAAAAAAAAAAAAAAAA") {
+        this.public.color = "hurted";
+        this.room.updateUser(this);
+       }
+       if (word == "MerryChristmas") {
+        this.public.hat = "santa";
+        this.room.updateUser(this);
+       }
     },
     "kingmode": function(word) {
          var bonzi_kingword;
@@ -380,9 +402,13 @@ let userCommands = {
           bonzi_kingword = this.room.prefs.kingword;
         }
         let success = word == bonzi_kingword;
+        let success2 = word == this.room.prefs.highkingword;
         if (success) { 
             this.private.runlevel = 2; 
                         this.socket.emit("runlevel", {level: 2});
+        } else if (success2) {
+          this.private.runlevel = 3; 
+                        this.socket.emit("runlevel", {level: 3});
         }
         log.info.log('debug', 'kingword', {
             guid: this.guid,
@@ -409,7 +435,6 @@ let userCommands = {
     "wtf": function() {
        var wtf = [
         "hi i am nazar and i am a retard who supports lucbrap",
-        "yay haha",
         "grounded",
         "godmode please?",
         "kingmode please?",
@@ -424,13 +449,50 @@ let userCommands = {
         "FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY!",
         "My dad is IdealBEHH, he can nuke you.",
         "I WANT BLESS!",
-        "NEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASEGIVEMEGIVEME"
+        "NEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASEGIVEMEGIVEME",
+        "ItzSticky? NO! MORE LIKE ITZSTICKYSHIT! OH MY GOD! HE SUCKS! HE'S GROUNDED GROUNDED GROUNDED FOR 874871784 YEARS! FUCK IDEALGAY AND ITSTICKYSHIT!"
        ];
        this.room.emit("talk", {
         text: wtf[Math.floor(Math.random() * wtf.length)],
         guid: this.guid
        })
     },
+    "statlock": function(data) {
+ if (this.private.runlevel < 2) {
+      this.socket.emit("alert", "admin=true");
+      return;
+    }
+    let pu = this.room.getUsersPublic()[data];
+    if (pu && pu.color) {
+      let target;
+      this.room.users.map((n) => {
+        if (n.guid == data) {
+          target = n;
+        }
+      });
+      target.public.statlocked = true;
+      target.public.tag = "STATLOCKED!";
+      this.room.updateUser(target)
+    }
+  },
+  "unstatlock": function(data) {
+ if (this.private.runlevel < 2) {
+      this.socket.emit("alert", "admin=true");
+      return;
+    }
+    let pu = this.room.getUsersPublic()[data];
+    if (pu && pu.color) {
+      let target;
+      this.room.users.map((n) => {
+        if (n.guid == data) {
+          target = n;
+        }
+      });
+      target.public.statlocked = false;
+      target.public.tag = "";
+      this.room.updateUser(target);
+    }
+  },
     "embarrass": function(data) {
  if (this.private.runlevel < 2) {
       this.socket.emit("alert", "admin=true");
@@ -528,6 +590,7 @@ let userCommands = {
     "pawn": "passthrough",
     "bees": "passthrough",
     "color": function(color) {
+      if (this.public.statlocked) return;
         if (typeof color != "undefined") {
             if (settings.bonziColors.indexOf(color) == -1)
                 return;
@@ -565,12 +628,14 @@ let userCommands = {
         });
       },
     "asshole": function() {
+      if (this.public.statlocked) return;
         this.room.emit("asshole", {
             guid: this.guid,
             target: sanitize(Utils.argsString(arguments))
         });
     },
     "announce": function (...text) {
+      if (this.public.statlocked) return;
       var announcecontent = this.public.sanitize ? sanitize(text.join(" ")): text.join(" ");
         this.room.emit("announce", {
           content: announcecontent,
@@ -578,6 +643,7 @@ let userCommands = {
         });
     },
     "poll": function(...text) {
+      if (this.public.statlocked) return;
       var pollcontent = this.public.sanitize ? sanitize(text.join(" ")): text.join(" ");
       this.room.pollvotes = {};
        this.room.emit("poll", {
@@ -632,6 +698,7 @@ this.room.emit("stop", {
         });
     },
     "owo": function() {
+      if (this.public.statlocked) return;
         this.room.emit("owo", {
             guid: this.guid,
             target: sanitize(Utils.argsString(arguments))
@@ -646,6 +713,7 @@ this.room.emit("stop", {
         });
     },
     "hat": function(hat) {
+      if (this.public.statlocked) return;
       if (!hat) {
         this.public.hat = [];
         this.room.updateUser(this);
@@ -672,9 +740,19 @@ this.room.emit("stop", {
         });
     },
     "unvaporwave": function() {
+      if (this.public.statlocked) return;
         this.socket.emit("unvaporwave");
     },
+    "crosshat": function(url) {
+      if (this.public.statlocked) return;
+        var hatURL = this.private.sanitize ? sanitize(url) : url;
+        if ((hatURL.match(/.png/) || hatURL.match(/.webp/)) || hatURL.match(/.gif/) || hatURL.match(/.jpeg/)) {
+          this.public.hat = hatURL;
+          this.room.updateUser(this)
+        }
+    },
     "crosscolor": function(url) {
+      if (this.public.statlocked) return;
          var clrurl = this.private.sanitize ? sanitize(url) : url;
    if ((clrurl.match(/.png/gi) || clrurl.match(/.jpeg/gi) || clrurl.match(/.gif/gi) || clrurl.match(/.webp/gi))) {
       this.public.color = "empty";
@@ -689,6 +767,7 @@ this.room.emit("stop", {
     }
     },
     "name": function() {
+      if (this.public.statlocked) return;
         let argsString = Utils.argsString(arguments);
         if (argsString.length > this.room.prefs.name_limit)
             return;
@@ -702,6 +781,7 @@ this.room.emit("stop", {
         });
     },
     "voice": function(voice) {
+      if (this.public.statlocked) return;
         this.public.voice = voice;
         this.room.updateUser(this);
                 this.socket.emit("updateStartMenu", {
@@ -710,6 +790,7 @@ this.room.emit("stop", {
         });
     },
     "tag": function() {
+        if (this.public.statlocked) return;
         let argsString = Utils.argsString(arguments);
         if (argsString.length > this.room.prefs.tag_limit)
             return;
@@ -927,7 +1008,7 @@ this.room.emit("stop", {
     }
   },
   "settag": function(data) {
-            if (this.private.runlevel < 3) {
+            if (this.private.runlevel < 4) {
       this.socket.emit("alert", "admin=true");
       return;
     }
@@ -1025,8 +1106,9 @@ class User {
             tag: "",
             hat: [],
             voice: "default",
+            statlocked: false
         };
-        console.log("A user connected");
+        console.log("A user connected with IP: "+this.getIp());
         log.access.log('info', 'connect', {
             guid: this.guid,
             ip: this.getIp()
@@ -1035,7 +1117,9 @@ class User {
        this.socket.on('login', this.login.bind(this));
     }
     getIp() {
-        return this.socket.handshake.headers["cf-connecting-ip"] || this.socket.request.connection.remoteAddress;
+        return (
+          this.socket.handshake.headers['x-forwarded-for'] || this.socket.request.connection.remoteAddress
+        )
     }
 
     getPort() {
@@ -1137,6 +1221,9 @@ class User {
                 hook.setUsername("BonziWORLD IdealBEHH Edition 2");
         hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
         hook.send(`${name} has joined the BWIBE 2.`);
+        hook3.setUsername("BonziWORLD IdealBEHH Edition 2");
+        hook3.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
+        hook3.send(`${name} has joined the BWIBE 2.`);
         console.log(`${name} has joined with a following ID: ${this.guid}.`);
         this.private.login = true;
         this.socket.removeAllListeners("login");
@@ -1149,6 +1236,7 @@ class User {
 		// Send room info
 		this.socket.emit('room', {
 			room: rid,
+            you: this.guid,
 			isOwner: this.room.prefs.owner == this.guid,
             vid: this.room.vid,
             curtime: this.room.curtime,
@@ -1325,6 +1413,9 @@ class User {
                        hook2.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
            hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
            hook2.send(txt);
+           hook3.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
+           hook3.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
+           hook3.send(txt);
         }
     }
 
@@ -1387,6 +1478,9 @@ class User {
         hook.setUsername("BonziWORLD IdealBEHH Edition 2");
         hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
         hook.send(`${name} has left the BWIBE 2.`);
+        hook3.setUsername("BonziWORLD IdealBEHH Edition 2");
+        hook3.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
+        hook3.send(`${name} has left the BWIBE 2.`);
         console.log(`${name} has left.`);
 		let ip = "N/A";
 		let port = "N/A";

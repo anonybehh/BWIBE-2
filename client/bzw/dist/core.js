@@ -1,6 +1,7 @@
 function openarcademenu() {
     var arcade = new Dialog({
         title: "Arcade",
+        class: "flex_window",
         html: "<iframe src='./arcade/' style='width: 100%; height: 100%;'></iframe>",
         width: 500,
         height: 400,
@@ -11,6 +12,7 @@ function openarcademenu() {
 function changelog() {
     var changelog = new Dialog({
         title: "Changelogs",
+        class: "flex_window",
         html: "<iframe src='./changelog/' style='width: 100%; height: 100%;'></iframe>",
         width: 500,
         height: 400,
@@ -21,6 +23,7 @@ function changelog() {
 function readme() {
     var readme = new Dialog({
         title: "Readme",
+        class: "flex_window",
         html: "<iframe src='./readme/' style='width: 100%; height: 100%;'></iframe>",
         width: 500,
         height: 400,
@@ -31,6 +34,7 @@ function readme() {
 function rulesa() {
     var rulesa = new Dialog({
         title: "Rules",
+        class: "flex_window",
         html: "<iframe src='./rules/' style='width: 100%; height: 100%;'></iframe>",
         width: 500,
         height: 400,

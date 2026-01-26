@@ -39,9 +39,7 @@
     <script src="./js/virus.min.js"></script>
     <style id="theme"></style>
     <style>
-        span {
-            font-size: 12px;
-        }
+        button{border:none;background:#ece9d8;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf;border-radius:0;min-width:75px;min-height:23px;padding:0 12px}button:not(:disabled).active,button:not(:disabled):active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey}button.focused,button:focus{outline:1px dotted #000;outline-offset:-4px} button{padding:0;display:block;min-width:16px;min-height:14px}button:focus{outline:none}menu[role=tablist] button{z-index:1;display:block;color:#222;text-decoration:none;min-width:unset}menu[role=tablist] button[aria-selected=true]{padding-bottom:2px;margin-top:-2px;background-color:#ece9d8;position:relative;z-index:8;margin-left:-3px;margin-bottom:1px}menu[role=tablist] button:focus{outline:1px dotted #222;outline-offset:-4px}menu[role=tablist].justified button{flex-grow:1;text-align:center}button{background:linear-gradient(180deg,#fff,#fafaf9 26%,#f0f0ea 95%,#ecebe5);margin-left:-1px;margin-right:2px;border-radius:0;border-color:#91a7b4;border-top-right-radius:3px;border-top-left-radius:3px;padding:0 12px 3px}menu[role=tablist] button:hover{box-shadow:unset;border-top:1px solid #e68b2c;box-shadow:inset 0 2px #ffc73c}menu[role=tablist] button[aria-selected=true]{background:#fcfcfe;border-color:#919b9c;margin-right:-1px;border-bottom:1px solid transparent;border-top:1px solid #e68b2c;box-shadow:inset 0 2px #ffc73c}menu[role=tablist] button[aria-selected=true]:first-of-type:before{content:"";display:block;position:absolute;z-index:-1;top:100%;left:-1px;height:2px;width:0;border-left:1px solid #919b9c}button{font-family:"Pixelated MS Sans Serif",Arial;-webkit-font-smoothing:antialiased;font-size:11px;box-sizing:border-box;border:1px solid #003c74;background:linear-gradient(180deg,#fff,#ecebe5 86%,#d8d0c4);box-shadow:none;border-radius:3px}button:not(:disabled).active,button:not(:disabled):active{box-shadow:none;background:linear-gradient(180deg,#cdcac3,#e3e3db 8%,#e5e5de 94%,#f2f2f1)}button:not(:disabled):hover{box-shadow:inset -1px 1px #fff0cf,inset 1px 2px #fdd889,inset -2px 2px #fbc761,inset 2px -2px #e5a01a}button.focused,button:focus{box-shadow:inset -1px 1px #cee7ff,inset 1px 2px #98b8ea,inset -2px 2px #bcd4f6,inset 1px -1px #89ade4,inset 2px -2px #89ade4}button::-moz-focus-inner{border:0}input,label,option,select,textarea{-webkit-font-smoothing:antialiased}
     </style>
 </head>
 
@@ -106,6 +104,7 @@
             <audio src="./sfx/devtools.wav"></audio>
             <audio src="./sfx/no_fuck_off.wav"></audio>
             <audio src="./sfx/brrrrrrt.wav"></audio>
+            <audio src="./sfx/desktop-login.ogg"></audio>
             <!-- EMOJIS -->
              <img src="./img/emojis/blessed.png">
              <img src="./img/emojis/bonzibuddy.png">
@@ -128,10 +127,6 @@
                 <img src="./img/icons/page/free_pope.webp" width="32" draggable="false"><br>
                 <span id="babel" class="no_selection">FREE GODWORD 1000078 BRAPTILION% REAL</span>
             </div>
-            <div id="start_button" onclick="openStartMenu()" class="bonzi_icons">
-                <img src="./img/icons/page/orb.png" width="32" draggable="false"><br>
-                <span id="babel" class="no_selection">Open the start menu</span>
-            </div>
             <div id="play_music" onclick="playmusic()" class="bonzi_icons">
                 <img src="./img/icons/page/media.webp" width="32" draggable="false"><br>
                 <span id="babel" class="no_selection">Play Music</span>
@@ -145,6 +140,7 @@
                 <span id="babel" class="no_selection">IdealBOX Virtual Machine</span>
             </div>
             <br>
+            <span id="memcount">Users: ???</span><br>
             <h1 id="music" style="display: none"><gay-rainbow>Now playing: <span id="music_title"></span><gay-rainbow></h1><br>
             Room ID - <span class="room_id">???</span><br> <span id="room_public">This room is
                 public.</span> <span id="room_private">This room is private.</span> <span id="room_owner"><br>You are
@@ -157,7 +153,7 @@
                     BonziLOG™
                     <div id="chat_log_close" class="window_close"></div>
                 </div>
-                <div class="window_body" style="overflow: hidden scroll">
+                <div class="window_body">
                     <div id="chat_log_content"></div>
                 </div>
                 <div id="chat_log_resize"></div>
@@ -173,6 +169,7 @@
             </div>
 		<table id="chat_bar"><tr>
 			<td id="chat_send">send</td>
+            <td id="start_button" onclick="$('#start_menu').fadeIn(500)">+</td>
 			<td id="chat_message_cont"><input id="chat_message" type="text" placeholder="Enter a message here..." style="left:-5px;height:20px;position:relative;font-size:15px;top:-1px"></td>
 			<td id="chat_tray">
 				<div id="btn_tile" class="tray_btn"></div>
@@ -199,7 +196,7 @@
             </div>
         </div>
         <div id="start_menu" style="display: none;">
-			<div id="start_menu_pfp"></div>
+			<div id="start_menu_pfp" onclick="bonziEditorPopup();$('#start_menu').fadeOut(50)"></div>
 			<div id="start_menu_name">USER</div>
 			<div id="start_menu_body">
 				<div id="settings_button" class="start_menu_item" onclick="startProgramFromStartMenu('settings')">
@@ -223,6 +220,13 @@
 						<div class="start_menu_item_description">Make a poll.</div>
 					</div>
 				</div>
+                <div id="image_button" class="start_menu_item" onclick="uploadPopup();$('#start_menu').fadeOut(500)">
+					<img class="start_menu_item_icon" src="/img/desktop/if.png">
+					<div class="start_menu_item_details">
+						<div class="start_menu_item_name">Upload an Image</div>
+						<div class="start_menu_item_description">Send an image into the chat.</div>
+					</div>
+				</div>
                 <div id="vm_button" class="start_menu_item" onclick="startProgramFromStartMenu('vm')">
 					<img class="start_menu_item_icon" src="/img/icons/page/vm.png">
 					<div class="start_menu_item_details">
@@ -231,7 +235,7 @@
 					</div>
 				</div>
 			</div>
-			<div id="start_menu_vault"></div>
+			<div id="start_menu_vault" onclick="vaultPopup();$('#start_menu').fadeOut(50)"></div>
 		</div>
         <div id="page_error" class="page" style="display:none">
             <div id="error_cont" class="message_cont"> <img src="./img/error/logo.png"><br> <br>
@@ -271,7 +275,7 @@
 </body>
 <script>
 // Version display
-var version = "1.4 (1.3.1)";
+var version = "1.5 - The Behh Behh BEHH! Update";
 $("#version").text(version);
 </script>
 </html>
