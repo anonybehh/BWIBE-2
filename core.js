@@ -189,7 +189,7 @@ const { Webhook, MessageBuilder } = require('discord-webhook-node');
 const webhooks = [
   "https://discord.com/api/webhooks/1466039543181349015/DBcDCnb0zMI3xmSLZg3wH5DBhX3AQ-5u6cpAUTNy7s50fbUpVM0GtAVsqo-S_K1Y4RGC",
   "https://discord.com/api/webhooks/1460899364439330849/H7EqglDxNCPCz9leeqNYKonaVqNe94hKdvD_lHjGTtvg9Yi55ZFi61cpq163OtdZq5Xp",
-  ""
+  "https://discord.com/api/webhooks/1465016854635610144/lHgJhnL2arFDCiNvu5hC0RyoXVMIeL5au36Bojd6Whlc7EJUCDx3ri08mITubQu99mjC"
 ];
 exports.beat = function() {
     io.on('connection', function(socket) {
