@@ -186,14 +186,43 @@ let rooms = {};
 let usersAll = [];
 let flood = [];
 const { Webhook, MessageBuilder } = require('discord-webhook-node');
-const hook = new Webhook("https://discord.com/api/webhooks/1466039543181349015/DBcDCnb0zMI3xmSLZg3wH5DBhX3AQ-5u6cpAUTNy7s50fbUpVM0GtAVsqo-S_K1Y4RGC");
-const hook2 = new Webhook("https://discord.com/api/webhooks/1460899364439330849/H7EqglDxNCPCz9leeqNYKonaVqNe94hKdvD_lHjGTtvg9Yi55ZFi61cpq163OtdZq5Xp");
-const hook3 = new Webhook("https://discord.com/api/webhooks/1465016854635610144/lHgJhnL2arFDCiNvu5hC0RyoXVMIeL5au36Bojd6Whlc7EJUCDx3ri08mITubQu99mjC");
+const webhooks = [
+  "https://discord.com/api/webhooks/1466039543181349015/DBcDCnb0zMI3xmSLZg3wH5DBhX3AQ-5u6cpAUTNy7s50fbUpVM0GtAVsqo-S_K1Y4RGC",
+  "https://discord.com/api/webhooks/1460899364439330849/H7EqglDxNCPCz9leeqNYKonaVqNe94hKdvD_lHjGTtvg9Yi55ZFi61cpq163OtdZq5Xp",
+  ""
+];
 exports.beat = function() {
     io.on('connection', function(socket) {
         new User(socket);
     });
 };
+
+function desanitize(text){
+	return text.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&apos;/g, "'").replace(/&lbrack;/g, "[");
+}
+function webhooksay(name, avatar, msg){
+	msg = desanitize(msg);
+	webhooks.forEach((url)=>{
+    	let postreq = require("https").request({
+            method: "POST",
+            host: "discord.com",
+            path: url,
+            port: 443,
+            headers: {
+                "content-type": "application/json"
+            }
+        })
+        postreq.write(JSON.stringify({
+            username: name,
+            content: msg.replace(/@/g, "#"),
+            avatar_url: avatar
+        }))
+        postreq.end();
+				postreq.on("error", e=>{
+					console.log("failed");
+				})
+    })
+}
 var version = "1.5";
 console.log(`Version: ${version}`);
 function checkRoomEmpty(room) {
@@ -1215,15 +1244,7 @@ class User {
         this.room.join(this);
         var name = this.public.name.replaceAll('@everyone', 'Everyone')
                                    .replaceAll("@here", "Here");
-        hook2.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook2.send(`${name} has joined the BWIBE 2.`);
-                hook.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook.send(`${name} has joined the BWIBE 2.`);
-        hook3.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook3.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook3.send(`${name} has joined the BWIBE 2.`);
+      webhooksay("BWIBE 2", "https://file.garden/aEdAIfTgcQeU-vnN/server.png", name+" has joined the BWIBE 2.");
         console.log(`${name} has joined with a following ID: ${this.guid}.`);
         this.private.login = true;
         this.socket.removeAllListeners("login");
@@ -1407,15 +1428,7 @@ class User {
             .replaceAll('@everyone', 'Everyone')
             .replaceAll("@here", "Here")
             .replaceAll("{CROSSCOLOR}", this.public.crosscolor);
-            hook.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
-            hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
-            hook.send(txt);
-                       hook2.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
-           hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
-           hook2.send(txt);
-           hook3.setUsername(`${this.public.name} | Room ID: ${this.room.rid}`);
-           hook3.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png");
-           hook3.send(txt);
+            webhooksay(this.public.name+" | Room ID: "+this.room.rid, "https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png", txt);
         }
     }
 
@@ -1472,15 +1485,7 @@ class User {
     disconnect() {
        var name = this.public.name.replaceAll('@everyone', 'Everyone')
                                    .replaceAll("@here", "Here");
-              hook2.setUsername("BonziWORLD IdealBEHH Edition 2");
-       hook2.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-       hook2.send(`${name} has left the BWIBE 2.`);
-        hook.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook.send(`${name} has left the BWIBE 2.`);
-        hook3.setUsername("BonziWORLD IdealBEHH Edition 2");
-        hook3.setAvatar("https://file.garden/aEdAIfTgcQeU-vnN/server.png");
-        hook3.send(`${name} has left the BWIBE 2.`);
+webhooksay("BWIBE 2", "https://file.garden/aEdAIfTgcQeU-vnN/server.png", name+" has left the BWIBE 2.");
         console.log(`${name} has left.`);
 		let ip = "N/A";
 		let port = "N/A";
