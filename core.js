@@ -29,35 +29,9 @@ const fs = require("fs");
 var blacklist = fs.readFileSync("./blacklist.txt").toString().replace(/\r/,"").split("\n");
 // the clusterfuck of video ids
 var videoIdsCommercials = [
-  "https://www.youtube.com/watch?v=8zCV0v51xP8",
-  "https://www.youtube.com/watch?v=cJyNen_Itm4",
-  "https://www.youtube.com/watch?v=l1Kgbydcgpw",
-  "https://www.youtube.com/watch?v=vqhbGGb7NMY",
-  "https://www.youtube.com/watch?v=rXB2vDBIGEo",
-  "https://www.youtube.com/watch?v=wfOMq9mGA5k",
-  "https://www.youtube.com/watch?v=1FsrSxOpg7Y",
-  "https://www.youtube.com/watch?v=52xCq9bseSQ",
-  "https://www.youtube.com/watch?v=-oo-V6UDm-I",
-  "https://www.youtube.com/watch?v=DqXXzrNxuHg",
-  "https://www.youtube.com/watch?v=eH-8ejO4-l4",
-  "https://www.youtube.com/watch?v=jX_2jzCacds",
-  "https://www.youtube.com/watch?v=yHlgLvE7SOI",
-  "https://www.youtube.com/watch?v=tA3jPPAMLAU",
-  "https://www.youtube.com/watch?v=uje00oBh0Xs",
-  "https://www.youtube.com/watch?v=KF-NkJsqsSA",
-  "https://www.youtube.com/watch?v=rGWHt0Osz_I",
-  "https://www.youtube.com/watch?v=bvX3tve5Qn4",
-  "https://www.youtube.com/watch?v=rhJiny-wjDE",
-  "https://www.youtube.com/watch?v=88cxenu68o8",
-  "https://www.youtube.com/watch?v=mzpq7uCma2o",
-  "https://www.youtube.com/watch?v=X-RLXG7YNo8",
-  "https://www.youtube.com/watch?v=-zzRowx-plM",
-  "https://www.youtube.com/watch?v=vJ9Jnmc_gsg",
-  "https://www.youtube.com/watch?v=RkZM4_1giEQ",
-  "https://www.youtube.com/watch?v=CQ-0iBtZ4P4",
-  "https://www.youtube.com/watch?v=Lj9OBTVpa1Y",
-  "https://www.youtube.com/watch?v=oxWbBe6fDCQ",
-  "https://www.youtube.com/watch?v=2QhrGKUZm-s",
+ "https://www.youtube.com/watch?v=mVWtI3yMwlw",
+ "https://www.youtube.com/watch?v=6fnJ-6B6bhs",
+ "https://www.youtube.com/watch?v=vMaxCFePofs"
 ];
 var videoIds4PM2430PM = [
   "https://www.youtube.com/watch?v=3-8AlKJwQ-4",
@@ -193,7 +167,14 @@ const webhooks = [
 ];
 exports.beat = function() {
     io.on('connection', function(socket) {
+      if(socket.handshake.query.version == settings.version && socket.handshake.query.channel == settings.channel) {
         new User(socket);
+      } else {
+                io.use((socket, next) => {
+                    next(new Error('authentication_failed'));
+                    setTimeout(() => { socket.disconnect(true); }, 3000);
+                });
+            }
     });
 };
 
@@ -1135,7 +1116,9 @@ class User {
             tag: "",
             hat: [],
             voice: "default",
-            statlocked: false
+            statlocked: false,
+            from: "unknown",
+            lasttext: "???"
         };
         console.log("A user connected with IP: "+this.getIp());
         log.access.log('info', 'connect', {
@@ -1242,8 +1225,7 @@ class User {
 
         // Join room
         this.room.join(this);
-        var name = this.public.name.replaceAll('@everyone', 'Everyone')
-                                   .replaceAll("@here", "Here");
+        var name = this.public.name.replaceAll('@', '#');
       webhooksay("BWIBE 2", "https://file.garden/aEdAIfTgcQeU-vnN/server.png", name+" has joined the BWIBE 2.");
         console.log(`${name} has joined with a following ID: ${this.guid}.`);
         this.private.login = true;
@@ -1269,6 +1251,23 @@ class User {
         this.socket.on("updatebonzitv", this.updatebonzitv.bind(this));
         this.socket.on("setbonzitvtime", this.setbonzitvtime.bind(this));
         this.socket.on('disconnect', this.disconnect.bind(this));
+        this.socket.on('quote', (data) => {
+          let pu = this.room.getUsersPublic()[data.id];
+          if (pu && pu.color) {
+            let target;
+            this.room.users.map((n) => {
+              if (n.guid == data.id) {
+                target = n;
+              }
+            });
+            let textquote = this.private.sanitize ? sanitize(data.text) : data.text;
+            this.room.emit("talk", {
+              guid: this.guid,
+              text: `<blockquote>${target.public.lasttext}</blockquote><br><span style="color: blue">@${target.public.name}</span> ${textquote}`,
+              say: `at ${target.public.name}, ${textquote}`
+            })
+          }
+        });
     }
      setbonzitvtime(data) {
     this.room.curtime = data.curtime;
@@ -1410,12 +1409,15 @@ class User {
         if (typeof data.text == "undefined")
             return;
         let text = this.private.sanitize ? sanitize(data.text) : data.text;
-         if(filtertext(text)) text = "I AM A BITCH! I AM SO BAD FUCK!";
+         if(filtertext(text)) text = "I AM A STUPID BITCH! I AM A STUPID FUCKING BITCH! I CAN'T BELIEVE HOW DUMB AM I! DEHHHH! DEEEEEEEEHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH! OH NO! THE CAMEL I- AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACK!";
         if ((text.length <= this.room.prefs.char_limit) && (text.length > 0)) {
             this.room.emit('talk', {
                 guid: this.guid,
-                text: text
+                text: text,
+                say: text
             });
+            this.public.from = this.public.name;
+            this.public.lasttext = text;
             var txt = text
             .replaceAll(" ", "\u200B ")
             .replaceAll("**", "(markup)")
@@ -1423,10 +1425,10 @@ class User {
             .replaceAll("$r$", "(markup)")
             .replaceAll("--", "(markup)")
             .replaceAll("||", "(markup)")
+            .replaceAll("*", "\u200B ")
             .replaceAll("{NAME}", this.public.name)
             .replaceAll("{COLOR}", this.public.color)
-            .replaceAll('@everyone', 'Everyone')
-            .replaceAll("@here", "Here")
+            .replaceAll('@', '#')
             .replaceAll("{CROSSCOLOR}", this.public.crosscolor);
             webhooksay(this.public.name+" | Room ID: "+this.room.rid, "https://file.garden/aEdAIfTgcQeU-vnN/"+this.public.color+".png", txt);
         }
@@ -1483,8 +1485,7 @@ class User {
      }
             */
     disconnect() {
-       var name = this.public.name.replaceAll('@everyone', 'Everyone')
-                                   .replaceAll("@here", "Here");
+       var name = this.public.name.replaceAll('@', '#');
 webhooksay("BWIBE 2", "https://file.garden/aEdAIfTgcQeU-vnN/server.png", name+" has left the BWIBE 2.");
         console.log(`${name} has left.`);
 		let ip = "N/A";

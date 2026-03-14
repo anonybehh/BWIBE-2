@@ -1,0 +1,116 @@
+<html>
+    <head>
+        <title>It's over.</title>
+    </head>
+    <body>
+        <style>
+            
+.marquee {
+  height: 25px;
+  width: 420px;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee div {
+  display: block;
+  width: 200%;
+  height: 30px;
+
+  position: absolute;
+  overflow: hidden;
+
+  animation: marquee 10s linear infinite;
+}
+
+.marquee span {
+  float:right;
+  width: 50%;
+}
+#banner {
+    background-image: linear-gradient(200deg, #005e5a, #00f7ff, #005e5a);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    color: rgb(0, 0, 0);
+    font-family: 'Tahoma';
+    padding: 5px;
+    position: absolute;
+    bottom: 0;
+}
+.ideal_icon {
+     position: absolute;
+    height: 64px;
+    width: 64px;
+    background-image: url(/cyan.png);
+    background-size: cover;
+    bottom: 0;
+}
+@keyframes marquee {
+  0% { 
+    left: 0; 
+  }
+  100% { 
+    left: -150%; 
+  }
+}
+html, body {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+}
+body {
+    background-color: black;
+}
+#content {
+    background-image: linear-gradient(50deg, #00f7ff, #005e5a);
+    background-size: 500px;
+    opacity: 50%;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    animation: slid 3s linear infinite
+}
+#conten3 {
+    background-image: linear-gradient(360deg, #00f7ff, #005e5a);
+    background-size: 500px;
+    opacity: 50%;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    animation: slid3 3s linear infinite
+}
+@keyframes slid {
+    from {
+        background-position: 500px;
+    }
+    to {
+        background-position: 0px;
+    }
+}
+@keyframes slid3 {
+    from {
+        background-position-y: 500px;
+    }
+    to {
+        background-position-y: 0px;
+    }
+}
+        </style>
+        <div id="real">
+        <div id="content"></div>
+        <div id="conten3"></div>
+        <audio src="/shutdown.mp3" autoplay loop></audio>
+<div class="marquee" id="banner">
+      <div>
+    <span>This BW server has been shut down temporary. Why? Because there's a high king party in bonzi.gay and because of that, BWIBE 2 has been shutdown.</span>
+  </div>
+</div>
+<div class="ideal_icon"></div>
+        </div>
+    </body>
+</html>
