@@ -119,15 +119,12 @@
 		"red",
 		"black",
 		"brown",
-		"pink",
-		"nazar",
-		"nazar3",
-		"nazar2",
+		"pink",",
 		"expanddong",
 		"cyan",
 		"white",
 		"mrsoi",
-		"mrsoi2"
+		
 	],
 	"banLength": 1440,
 	"port": 3000,
