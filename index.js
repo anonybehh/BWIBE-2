@@ -35,7 +35,7 @@ const settings = require("./json/config.json");
 var express = require('express');
 var app = express();
 if (settings.express.serveStatic)
-	app.use(express.static('./client/shutdown/'));
+	app.use(express.static('./client/bzw/'));
 var server = require('http').createServer(app);
 
 // Init socket.io
