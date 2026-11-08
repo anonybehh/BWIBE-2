@@ -3,32 +3,7 @@
 // ========================================================================
 
 // Filesystem reading functions
-const fs = require('fs-extra');
 
-// Load settings
-try {
-	stats = fs.lstatSync('./json/config.json');
-} catch (e) {
-	// If settings do not yet exist
-	if (e.code == "ENOENT") {
-		try {
-			fs.copySync(
-				'./json/config.example.json',
-				'./json/config.json'
-			);
-			console.log("Created new settings file.");
-		} catch(e) {
-			console.log(e);
-			throw "Could not create new settings file.";
-		}
-	// Else, there was a misc error (permissions?)
-	} else {
-		console.log(e);
-		throw "Could not read 'config.json'.";
-	}
-}
-
-// Load settings into memory
 const settings = require("./json/config.json");
 
 // Setup basic express server
