@@ -444,23 +444,22 @@ let userCommands = {
     },
     "wtf": function() {
        var wtf = [
-        "hi i am nazar and i am a retard who supports lucbrap",
+    "hello i am simone i am a bitch who is raging waaaa",
         "grounded",
         "godmode please?",
         "kingmode please?",
         "BonekyWEIRDS reacts to ajhzeauidhzqsiufsuiregzeifheuheuhrizeuhriu",
-        "hello i am e hd also known as p hd and i accused scrabby of leaking the godword because i am retarded",
+    
         "Brap the gamer? NO! MORE LIKE GAY THE GAY! OH MY GOD! THIS USER SUCKS!",
         "Hi i now hate idealgay and i now like idealgay and i now hate idealgay and i now like idealgay and i now hate idealgay and i now like idealgay and i now hate idealgay and i now like idealgay",
-        "i love succes so much",
-        "i post bfdi and now i got called kiddie",
+
+
         "idealgay",
         "i use the -fag surffix 24/7",
         "FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY! FUCK YOU IDEALGAY!",
         "My dad is IdealBEHH, he can nuke you.",
         "I WANT BLESS!",
-        "NEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASEGIVEMEGIVEME",
-        "ItzSticky? NO! MORE LIKE ITZSTICKYSHIT! OH MY GOD! HE SUCKS! HE'S GROUNDED GROUNDED GROUNDED FOR 874871784 YEARS! FUCK IDEALGAY AND ITSTICKYSHIT!"
+        "NEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASENEWCOLORPLEASEGIVEMEGIVEMEIT"
        ];
        this.room.emit("talk", {
         text: wtf[Math.floor(Math.random() * wtf.length)],
